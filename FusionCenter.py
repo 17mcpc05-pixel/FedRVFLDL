@@ -10,11 +10,11 @@ class FusionCenter(multiprocessing.Process):
 
     def __init__(self, node_pipe, N, weight, m):
         multiprocessing.Process.__init__(self)
-        self.NODE_pipe = node_pipe  # fusion center 和所有节点连接的管道
-        self.dictionary = []  # 所有节点的字典列表
-        self.transposed_matrix = None  # 所有节点的置换矩阵
-        self.N = N  # 节点总数
-        self.weight = weight  # 节点权重列表
+        self.NODE_pipe = node_pipe  # fusion center 
+        self.dictionary = []  # 
+        self.transposed_matrix = None  # 
+        self.N = N  #
+        self.weight = weight  # 
         self.step = 0
         self.m = m
 
@@ -25,7 +25,7 @@ class FusionCenter(multiprocessing.Process):
             for node_pipe in self.NODE_pipe:
                 self.dictionary.append(node_pipe.recv())
 
-            standard_dict = self.dictionary[0]  # 强制使用节点0的字典为标准
+            standard_dict = self.dictionary[0]  # 
             atom_dim = standard_dict.shape[1]
             self.transposed_matrix = np.zeros((self.N, atom_dim, atom_dim))
             self.transposed_matrix[0, :, :] = np.eye(atom_dim)
@@ -39,7 +39,7 @@ class FusionCenter(multiprocessing.Process):
                             np.linalg.norm((standard_dict[:, row] - self.dictionary[n][:, col]), 2), 2)
 
                 row_ind, col_ind = linear_sum_assignment(cost[n, :, :])
-                # 生成置换矩阵
+                #
                 for k in range(0, atom_dim):
                     self.transposed_matrix[n, row_ind[k], col_ind[k]] = 1
 

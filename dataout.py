@@ -17,6 +17,7 @@ signal = []
 for i in range(0, 3000):
     coefs = np.random.rand(4) - 0.5
     sign = generate_matrix[:, np.random.randint(0, 50, 4)]
+    print(sign.shape)
     for j in range(0, 4):
         sign[:, j] = sign[:, j] * coefs[j]
     signal.append(np.sum(sign, axis=1).T)
